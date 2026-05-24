@@ -13,7 +13,7 @@
    Replace with your deployed Apps Script Web App URL.
    Format: https://script.google.com/macros/s/YOUR_ID/exec
    ────────────────────────────────────────────────────────── */
-const API_BASE_URL = '';   /* 🔧 Paste your Web App URL here */
+const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbxvjkxjqpsrwFme077rzdkcPJKFRM7tDY-oTqmPo55yA8dTSb0pgN_dovy8gKTffTOw/exec';   /* 🔧 Paste your Web App URL here */
 
 /* Fallback settings (used when backend is offline / not configured) */
 const WHATSAPP_NUMBER        = '20XXXXXXXXXX'; /* 🔧 Replace */
