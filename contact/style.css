@@ -1,0 +1,153 @@
+/* ============================================================
+   PETAL TALES — Contact Page Styles
+   ============================================================ */
+
+/* Hero */
+.contact-hero { position: relative; overflow: hidden; }
+.hero-floral { position: absolute; inset: 0; pointer-events: none; }
+.hf { position: absolute; color: var(--blush); opacity: 0.12; font-size: 100px; }
+.hf1 { bottom: -20px; right: 5%;  animation: decoSpin 12s linear infinite; }
+.hf2 { top: 10px;    left: 3%;   font-size: 60px; animation: decoSpin 18s linear infinite reverse; }
+.hf3 { top: 50%;     right: 20%; font-size: 70px; animation: decoSpin 15s linear infinite; }
+@keyframes decoSpin { to { transform: rotate(360deg); } }
+
+/* ── Layout ──────────────────────────────────────────────── */
+.contact-section { background: var(--cream); }
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--sp-12);
+  align-items: start;
+}
+
+/* ── Info side ───────────────────────────────────────────── */
+.contact-info-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  color: var(--burgundy);
+  margin-bottom: var(--sp-4);
+}
+.contact-info-desc {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-md);
+  margin-bottom: var(--sp-6);
+}
+
+/* Channel cards */
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-8);
+}
+.channel-card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-lg);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  color: var(--white);
+}
+.channel-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.channel-wa { background: #25D366; }
+.channel-ig { background: linear-gradient(135deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+.channel-tt { background: #010101; }
+.channel-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.channel-name {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  margin-bottom: 2px;
+}
+.channel-val { font-size: var(--fs-xs); opacity: 0.85; }
+
+/* Hours */
+.hours-block {
+  background: var(--blush-pale);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+  border: 1px solid var(--border-soft);
+}
+.hours-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+  margin-bottom: var(--sp-4);
+}
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  color: var(--text-body);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px dashed var(--border-soft);
+}
+.hours-row:last-child { border-bottom: none; }
+
+/* ── Form side ───────────────────────────────────────────── */
+.contact-form-card {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  padding: var(--sp-8) var(--sp-7);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+.form-card-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--text-primary);
+  margin-bottom: var(--sp-2);
+}
+
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-4);
+  background: #25D366;
+  color: var(--white);
+  border: none;
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+}
+.submit-btn:hover {
+  background: #20bc5b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37,211,102,0.4);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .contact-layout { grid-template-columns: 1fr; gap: var(--sp-8); }
+}
+@media (max-width: 500px) {
+  .contact-form-card { padding: var(--sp-6) var(--sp-4); }
+}

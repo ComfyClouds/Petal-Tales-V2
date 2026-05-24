@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petal Tales — Flowers Tell Stories</title>
+  <meta name="description" content="Premium handcrafted flower arrangements with a romantic tulip aesthetic. Bouquets, gift sets, and custom portraits.">
+  <link rel="stylesheet" href="./assets/css/variables.css">
+  <link rel="stylesheet" href="./entrance.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Language toggle (top-right) -->
+  <button class="entrance-lang-btn" id="entrance-lang-btn" onclick="toggleEntranceLang()">عربي</button>
+
+  <!-- Floating petals background -->
+  <div class="floating-petals" aria-hidden="true">
+    <div class="fp fp-1">✿</div>
+    <div class="fp fp-2">⁂</div>
+    <div class="fp fp-3">✾</div>
+    <div class="fp fp-4">✿</div>
+    <div class="fp fp-5">❀</div>
+    <div class="fp fp-6">✽</div>
+    <div class="fp fp-7">❁</div>
+    <div class="fp fp-8">✿</div>
+  </div>
+
+  <!-- Main entrance content -->
+  <main class="entrance-stage">
+
+    <!-- Brand name above tulip -->
+    <div class="entrance-brand">
+      <img src="./assets/images/logo.jpg" alt="Petal Tales" class="entrance-logo">
+    </div>
+
+    <!-- The Tulip -->
+    <div class="tulip-wrapper" id="tulip-wrapper" role="button" aria-label="Enter Petal Tales" tabindex="0">
+      <svg class="tulip-svg" id="tulip-svg" viewBox="0 0 300 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <!-- Gradients for petals -->
+          <radialGradient id="pg1" cx="35%" cy="25%" r="75%">
+            <stop offset="0%" stop-color="#FFD8E6"/>
+            <stop offset="60%" stop-color="#E8A0B4"/>
+            <stop offset="100%" stop-color="#C97089"/>
+          </radialGradient>
+          <radialGradient id="pg2" cx="50%" cy="20%" r="70%">
+            <stop offset="0%" stop-color="#FBBFD0"/>
+            <stop offset="55%" stop-color="#E5909E"/>
+            <stop offset="100%" stop-color="#C06878"/>
+          </radialGradient>
+          <radialGradient id="pg3" cx="50%" cy="15%" r="75%">
+            <stop offset="0%" stop-color="#FFE0EB"/>
+            <stop offset="50%" stop-color="#F9C5D1"/>
+            <stop offset="100%" stop-color="#DDA0A8"/>
+          </radialGradient>
+          <radialGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6B9E5E"/>
+            <stop offset="50%" stop-color="#8DBF7B"/>
+            <stop offset="100%" stop-color="#6B9E5E"/>
+          </radialGradient>
+          <filter id="petalGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+          <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Stem -->
+        <path class="tulip-stem" 
+          d="M 151 470 C 149 430, 153 390, 151 340 C 149 300, 151 285, 152 275"
+          fill="none" stroke="url(#stemGrad)" stroke-width="7" stroke-linecap="round"/>
+
+        <!-- Left Leaf -->
+        <g class="tulip-leaf leaf-left">
+          <path d="M 152 345 C 130 332, 100 315, 82 290 C 104 298, 132 320, 152 338 Z"
+            fill="#7AB86A" opacity="0.9"/>
+          <path d="M 152 345 C 138 336, 120 325, 113 312" 
+            fill="none" stroke="#5A9045" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+        </g>
+
+        <!-- Right Leaf -->
+        <g class="tulip-leaf leaf-right">
+          <path d="M 151 320 C 173 307, 202 290, 220 264 C 198 273, 170 296, 151 313 Z"
+            fill="#8CC67C" opacity="0.9"/>
+          <path d="M 151 320 C 165 311, 183 300, 190 287"
+            fill="none" stroke="#5A9045" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+        </g>
+
+        <!-- ═══════════════════════════════════ -->
+        <!-- TULIP HEAD — Petals (bottom to top in z-order) -->
+        <!-- Base point for all petals: translate(152, 275) -->
+        <!-- Petal shape in local coords (0,0 = base):     -->
+        <!--   extends up to about y = -135                 -->
+        <!-- ═══════════════════════════════════ -->
+
+        <g transform="translate(152, 275)">
+
+          <!-- BACK petals — rendered first (behind) -->
+          <g class="petal-group petal-bl" id="petal-bl">
+            <path d="M 0 0 C -14 -14, -24 -44, -25 -76 C -26 -106, -19 -127, 0 -132 C 19 -127, 26 -106, 25 -76 C 24 -44, 14 -14, 0 0 Z"
+              fill="url(#pg1)" opacity="0.82" filter="url(#petalGlow)"/>
+            <!-- Vein -->
+            <path d="M 0 0 C -2 -40, -3 -80, -1 -128" fill="none" stroke="rgba(180,90,110,0.3)" stroke-width="1" stroke-linecap="round"/>
+          </g>
+
+          <g class="petal-group petal-br" id="petal-br">
+            <path d="M 0 0 C -14 -14, -24 -44, -25 -76 C -26 -106, -19 -127, 0 -132 C 19 -127, 26 -106, 25 -76 C 24 -44, 14 -14, 0 0 Z"
+              fill="url(#pg1)" opacity="0.82" filter="url(#petalGlow)"/>
+            <path d="M 0 0 C 2 -40, 3 -80, 1 -128" fill="none" stroke="rgba(180,90,110,0.3)" stroke-width="1" stroke-linecap="round"/>
+          </g>
+
+          <!-- MID petals -->
+          <g class="petal-group petal-ml" id="petal-ml">
+            <path d="M 0 0 C -13 -13, -22 -42, -23 -74 C -24 -104, -17 -126, 0 -131 C 17 -126, 24 -104, 23 -74 C 22 -42, 13 -13, 0 0 Z"
+              fill="url(#pg2)" opacity="0.90"/>
+            <path d="M 0 0 C -1 -38, -2 -76, 0 -127" fill="none" stroke="rgba(190,100,120,0.25)" stroke-width="1" stroke-linecap="round"/>
+          </g>
+
+          <g class="petal-group petal-mr" id="petal-mr">
+            <path d="M 0 0 C -13 -13, -22 -42, -23 -74 C -24 -104, -17 -126, 0 -131 C 17 -126, 24 -104, 23 -74 C 22 -42, 13 -13, 0 0 Z"
+              fill="url(#pg2)" opacity="0.90"/>
+            <path d="M 0 0 C 1 -38, 2 -76, 0 -127" fill="none" stroke="rgba(190,100,120,0.25)" stroke-width="1" stroke-linecap="round"/>
+          </g>
+
+          <!-- FRONT center petal — on top -->
+          <g class="petal-group petal-fc" id="petal-fc" filter="url(#softGlow)">
+            <path d="M 0 0 C -11 -12, -19 -40, -20 -72 C -21 -102, -14 -125, 0 -130 C 14 -125, 21 -102, 20 -72 C 19 -40, 11 -12, 0 0 Z"
+              fill="url(#pg3)"/>
+            <path d="M 0 0 C 0 -38, 0 -76, 0 -126" fill="none" stroke="rgba(255,220,235,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Stamens (hidden in closed, revealed on bloom) -->
+          <g class="tulip-stamens" id="tulip-stamens">
+            <line x1="-8" y1="-65" x2="-8" y2="-88" stroke="#E5C76B" stroke-width="1.5" stroke-linecap="round" opacity="0"/>
+            <line x1="0" y1="-60" x2="0" y2="-86" stroke="#E5C76B" stroke-width="1.5" stroke-linecap="round" opacity="0"/>
+            <line x1="8" y1="-65" x2="8" y2="-88" stroke="#E5C76B" stroke-width="1.5" stroke-linecap="round" opacity="0"/>
+            <circle cx="-8" cy="-90" r="3" fill="#E5C76B" opacity="0"/>
+            <circle cx="0" cy="-88" r="3" fill="#E5C76B" opacity="0"/>
+            <circle cx="8" cy="-90" r="3" fill="#E5C76B" opacity="0"/>
+          </g>
+
+        </g><!-- /translate -->
+      </svg>
+
+      <!-- Glow ring around tulip -->
+      <div class="tulip-glow-ring"></div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="entrance-cta" id="entrance-cta">
+      <p class="entrance-sub" id="entrance-sub">Click the tulip or press the button to enter</p>
+      <button class="entrance-enter-btn" id="enter-btn" onclick="enterSite()">
+        <span class="btn-text-en">Enter Petal Tales</span>
+        <span class="btn-text-ar" style="display:none;">ادخل إلى Petal Tales</span>
+        <span class="btn-arrow">✿</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Full-screen transition overlay -->
+  <div class="bloom-overlay" id="bloom-overlay"></div>
+  <div class="bloom-petal-burst" id="bloom-burst" aria-hidden="true">
+    <div class="burst-petal bp1">✿</div>
+    <div class="burst-petal bp2">❀</div>
+    <div class="burst-petal bp3">✾</div>
+    <div class="burst-petal bp4">✿</div>
+    <div class="burst-petal bp5">❁</div>
+    <div class="burst-petal bp6">✽</div>
+    <div class="burst-petal bp7">✿</div>
+    <div class="burst-petal bp8">❀</div>
+  </div>
+
+  <script src="./assets/js/cart.js"></script>
+  <script src="./entrance.js"></script>
+</body>
+</html>

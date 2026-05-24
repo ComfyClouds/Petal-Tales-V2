@@ -1,0 +1,70 @@
+/* ============================================================
+   PETAL TALES — Legal Pages Shared Styles
+   ============================================================ */
+
+.legal-section { background: var(--cream); }
+
+.legal-body {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: var(--r-xl);
+  padding: var(--sp-10) var(--sp-10);
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-body h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--burgundy);
+  margin-top: var(--sp-8);
+  margin-bottom: var(--sp-3);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--border-soft);
+}
+.legal-body h2:first-child { margin-top: 0; }
+
+.legal-body p {
+  font-size: var(--fs-base);
+  line-height: 1.85;
+  color: var(--text-body);
+  margin-bottom: var(--sp-4);
+}
+
+.legal-body strong { color: var(--burgundy); font-weight: 600; }
+
+/* ── Shipping grid ───────────────────────────────────────── */
+.shipping-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-8);
+}
+.shipping-card {
+  background: var(--blush-pale);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+  border: 1px solid var(--border-soft);
+}
+.sc-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: var(--sp-3);
+}
+.shipping-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  color: var(--burgundy);
+  margin-bottom: var(--sp-2);
+}
+.shipping-card p {
+  font-size: var(--fs-sm);
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .legal-body { padding: var(--sp-6) var(--sp-4); }
+  .shipping-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Petal Tales</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Nav injected by JS -->
+  <main class="checkout-main">
+    <div class="container">
+      <div class="checkout-header fade-in">
+        <h1 data-en="Checkout" data-ar="إتمام الطلب">Checkout</h1>
+        <p class="checkout-sub" data-en="Complete your order below" data-ar="أكمل طلبك أدناه">Complete your order below</p>
+      </div>
+
+      <div class="checkout-layout">
+        <!-- Left: Form -->
+        <div class="checkout-form-section">
+
+          <!-- Customer Info -->
+          <div class="checkout-card fade-in">
+            <h3 class="checkout-card-title">
+              <span class="card-num">1</span>
+              <span data-en="Your Information" data-ar="معلوماتك">Your Information</span>
+            </h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="full-name" data-en="Full Name *" data-ar="الاسم الكامل *">Full Name *</label>
+                <input type="text" id="full-name" class="form-input" autocomplete="name" required>
+                <p class="form-error" id="err-name"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone" data-en="Phone Number *" data-ar="رقم الهاتف *">Phone Number *</label>
+                <input type="tel" id="phone" class="form-input" autocomplete="tel" required placeholder="01XXXXXXXXX">
+                <p class="form-error" id="err-phone"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email" data-en="Email (optional)" data-ar="البريد الإلكتروني (اختياري)">Email (optional)</label>
+                <input type="email" id="email" class="form-input" autocomplete="email">
+              </div>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="checkout-card fade-in">
+            <h3 class="checkout-card-title">
+              <span class="card-num">2</span>
+              <span data-en="Delivery Address" data-ar="عنوان التوصيل">Delivery Address</span>
+            </h3>
+            <div class="form-grid">
+              <div class="form-group span-2">
+                <label class="form-label" for="address" data-en="Street Address *" data-ar="عنوان الشارع *">Street Address *</label>
+                <input type="text" id="address" class="form-input" autocomplete="street-address" required>
+                <p class="form-error" id="err-address"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="city" data-en="City / Area *" data-ar="المدينة / المنطقة *">City / Area *</label>
+                <input type="text" id="city" class="form-input" required>
+                <p class="form-error" id="err-city"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="order-notes" data-en="Order Notes (optional)" data-ar="ملاحظات الطلب (اختياري)">Order Notes</label>
+                <textarea id="order-notes" class="form-textarea" rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="checkout-card fade-in">
+            <h3 class="checkout-card-title">
+              <span class="card-num">3</span>
+              <span data-en="Payment Method" data-ar="طريقة الدفع">Payment Method</span>
+            </h3>
+            <div class="payment-option">
+              <div class="payment-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              </div>
+              <div class="payment-info">
+                <p class="payment-name" data-en="Cash on Delivery via WhatsApp" data-ar="الدفع عند الاستلام عبر واتساب">Cash on Delivery via WhatsApp</p>
+                <p class="payment-desc" data-en="Your order will be sent via WhatsApp. Our team will confirm and arrange delivery." data-ar="سيتم إرسال طلبك عبر واتساب. سيقوم فريقنا بالتأكيد وترتيب التسليم.">
+                  Your order will be sent via WhatsApp. Our team will confirm and arrange delivery.
+                </p>
+              </div>
+              <span class="payment-check">✓</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Summary -->
+        <aside class="checkout-summary">
+          <div class="checkout-card">
+            <h3 class="checkout-card-title" data-en="Order Summary" data-ar="ملخص الطلب">Order Summary</h3>
+            <div id="checkout-items-list" class="checkout-items-list"></div>
+            <div class="checkout-totals" id="checkout-totals"></div>
+          </div>
+
+          <button class="whatsapp-order-btn" id="place-order-btn" onclick="placeOrder()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-en="Place Order via WhatsApp" data-ar="تأكيد الطلب عبر واتساب">Place Order via WhatsApp</span>
+          </button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Petal Tales</title>
+  <meta name="description" content="View product details and add to cart.">
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="page-loader" id="page-loader">
+    <div class="loader-tulip">🌷</div>
+    <p class="loader-text">Loading...</p>
+  </div>
+
+  <!-- Nav injected by JS -->
+
+  <main class="product-main" id="product-main">
+    <!-- Injected by JS -->
+  </main>
+
+  <section class="related-section" id="related-section" hidden>
+    <div class="container">
+      <div class="related-header fade-in">
+        <h2 class="related-title" data-en="You Might Also Love" data-ar="قد يعجبك أيضاً">You Might Also Love</h2>
+      </div>
+      <div class="related-grid" id="related-grid"></div>
+    </div>
+  </section>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

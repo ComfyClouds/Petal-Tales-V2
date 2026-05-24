@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — Petal Tales</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Nav injected by JS -->
+
+  <main class="cart-main">
+    <div class="container">
+      <div class="cart-header fade-in">
+        <h1 data-en="Your Cart" data-ar="سلة التسوق">Your Cart</h1>
+      </div>
+
+      <!-- Free shipping progress -->
+      <div class="shipping-progress-wrap fade-in" id="shipping-progress-wrap">
+        <div class="shipping-progress-bar">
+          <div class="shipping-progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="shipping-progress-label" id="shipping-progress-label"></p>
+      </div>
+
+      <div class="cart-layout" id="cart-layout">
+        <!-- Cart Items -->
+        <div class="cart-items-section" id="cart-items-section">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Order Summary -->
+        <aside class="cart-summary" id="cart-summary">
+          <h3 class="summary-title" data-en="Order Summary" data-ar="ملخص الطلب">Order Summary</h3>
+
+          <div class="summary-rows" id="summary-rows">
+            <!-- Injected by JS -->
+          </div>
+
+          <a href="../checkout/index.html" class="btn btn-primary checkout-btn" id="checkout-btn">
+            <span data-en="Proceed to Checkout" data-ar="إتمام الشراء">Proceed to Checkout</span>
+            <span>→</span>
+          </a>
+
+          <a href="../shop/index.html" class="continue-shopping" data-en="← Continue Shopping" data-ar="← مواصلة التسوق">
+            ← Continue Shopping
+          </a>
+        </aside>
+      </div>
+
+      <!-- Empty cart state -->
+      <div class="empty-cart" id="empty-cart" hidden>
+        <div class="empty-cart-inner">
+          <div class="empty-icon">🌿</div>
+          <h2 data-en="Your cart is empty" data-ar="سلتك فارغة">Your cart is empty</h2>
+          <p data-en="Discover our beautiful arrangements" data-ar="اكتشف تشكيلاتنا الجميلة">
+            Discover our beautiful arrangements
+          </p>
+          <a href="../shop/index.html" class="btn btn-primary" style="margin-top:24px">
+            <span data-en="Shop Now" data-ar="تسوق الآن">Shop Now</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
